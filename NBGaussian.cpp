@@ -49,7 +49,7 @@ pair<vector<double>, vector<double>> NBGaussian::getMeanAndStandardDeviation(vec
             sum += x[k][i];
         }
 
-        // Calculatint mean of the i-th feature
+        // Calculating mean of the i-th feature
         const double ith_mean = sum / static_cast<double>(m);
 
         double standard_dev_sum = 0.0; // Sum of squared differences from the mean
@@ -109,11 +109,11 @@ void NBGaussian::train(vector<vector<double>> x, vector<double> y){
     
     num_labels = static_cast<int>(labels.size());
 
-    // Allocate means and std-devs: one vector per label
+    // Allocating means and std-devs: one vector per label
     means.assign(num_labels, vector<double>(features));
     standard_deviations.assign(num_labels, vector<double>(features));
 
-    // Compute mean/std for each class separately
+    // Computing mean/std for each class separately
     for (int i = 0; i < num_labels; ++i) {
         auto result = getMeanAndStandardDeviation(sorted_x[i]);
         means[i] = result.first;

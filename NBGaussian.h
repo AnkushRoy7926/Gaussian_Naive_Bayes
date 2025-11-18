@@ -16,16 +16,16 @@ class NBGaussian {
 public:
     NBGaussian();
 
-    // Train the Gaussian Naive Bayes model
+    // Train Function of the Gaussian Naive Bayes model
     void train(std::vector<std::vector<double>> x, std::vector<double> y);
 
-    // Predict labels for a batch of samples
+    // Predict Function for the labels for a batch of samples
     std::vector<double> predict(std::vector<std::vector<double>> x);
 
-    // Predict label for a single sample (used internally by predict)
+    // Predict Function helper to predict label for a single sample (used internally by predict)
     double gettingValues(std::vector<double> x);
 
-    // Compute mean and population standard deviation for each feature
+    // Computing mean and population standard deviation for each feature
     std::pair<std::vector<double>, std::vector<double>>
     getMeanAndStandardDeviation(std::vector<std::vector<double>> x);
 
